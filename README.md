@@ -47,6 +47,18 @@ uv sync
 uv run streamlit run app.py
 ```
 
+## Als macOS-app (Dock-icoon)
+
+Bouw een echte app-bundle met eigen icoon:
+
+```bash
+uv run python scripts/install_macos_app.py --force
+```
+
+Dat schrijft `~/Applications/Ottolingo.app`, dat op http://localhost:8601 serveert en
+met *Stop* in het Dock-menu de server weer afsluit. Zie
+[docs/macos-app.md](docs/macos-app.md) voor details en het vervangen van het icoon.
+
 ## Tests
 
 ```bash
