@@ -2,17 +2,24 @@
 
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 from scripts.install_macos_app import (
     DEFAULT_APP_PATH,
     DEFAULT_APP_PORT,
     HEADLESS_ENV,
+    ICON_FONTS,
     ICON_GLYPH,
     LOG_PATH,
     PORT_ENV,
     applescript_source,
     render_icon,
+)
+
+requires_icon_fonts = pytest.mark.skipif(
+    not any(font.exists() for font in ICON_FONTS),
+    reason="the icon fonts only exist on macOS",
 )
 
 
@@ -43,6 +50,7 @@ def test_default_app_path_lives_in_the_user_applications_folder():
     assert DEFAULT_APP_PATH.parent.name == "Applications"
 
 
+@requires_icon_fonts
 def test_icon_is_a_rounded_tile(tmp_path):
     png = tmp_path / "icon.png"
 
