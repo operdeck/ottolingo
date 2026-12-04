@@ -32,6 +32,8 @@ for macOS. Progress is stored per user in `~/.ottolingo/*.json`.
 | `ui/explore_mode.py` | Zoek & Oefen (search + drill) screen. |
 | `ui/practice_mode.py` | Main word-practice screen. |
 | `tests/` | `pytest` + Streamlit `AppTest` smoke tests. |
+| `scripts/install_macos_app.py` | Builds the `~/Applications/Ottolingo.app` Dock launcher (icon + stay-open applet). |
+| `docs/macos-app.md` | How the macOS launcher works and how to rebuild it. |
 | `data/<lang>/<Category>/*.csv` | Word lists. |
 
 ### Architecture rule
